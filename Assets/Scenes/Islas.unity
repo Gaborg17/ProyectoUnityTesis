@@ -26356,7 +26356,7 @@ PrefabInstance:
     - target: {fileID: 7570340053442216560, guid: d8dae3e251999d948b90df46fa765b51, type: 3}
       propertyPath: playerHUD
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 655298043}
     - target: {fileID: 7570340053442216560, guid: d8dae3e251999d948b90df46fa765b51, type: 3}
       propertyPath: actualBoatGO
       value: 
@@ -31519,7 +31519,7 @@ PrefabInstance:
     - target: {fileID: 5008041347906109909, guid: 4ebe5580024f67b41bf0d90730db17e7, type: 3}
       propertyPath: playerHUD
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 655298043}
     - target: {fileID: 8881571302399688879, guid: 4ebe5580024f67b41bf0d90730db17e7, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -76499,7 +76499,7 @@ PrefabInstance:
     - target: {fileID: 3672328984231970037, guid: 04e41647b34adde40ad2f6d66497d6ab, type: 3}
       propertyPath: playerHUD
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 655298043}
     - target: {fileID: 3672328984231970037, guid: 04e41647b34adde40ad2f6d66497d6ab, type: 3}
       propertyPath: actualAllyGO
       value: 
