@@ -21,6 +21,8 @@ public abstract class AlliesSO : ScriptableObject
 
     public GameObject AllyPrefab;
 
+    public Sprite ally_Icon;
+
 
 
     public virtual void AllyAbility()

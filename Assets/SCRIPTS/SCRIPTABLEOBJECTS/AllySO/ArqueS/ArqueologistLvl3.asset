@@ -21,6 +21,7 @@ MonoBehaviour:
   damage: 0
   maxInTeam: 1
   AllyPrefab: {fileID: 8143229901878839667, guid: 3dcb09579f1f9b148ab3d6d5ab53c751, type: 3}
+  ally_Icon: {fileID: 21300000, guid: b5c3288e9a9e58b45925e160b6f77a5c, type: 3}
   probabilities:
   - 10
   - 20

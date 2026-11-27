@@ -24,15 +24,13 @@ public class WeaponSwitcherUI : MonoBehaviour
         secondaryPos = secondarySlotRect.anchoredPosition;
         primaryScale = primarySlotRect.localScale;
         secondaryScale = secondarySlotRect.localScale;
+        GameManager.Instance.ChangeGun += SwitchWeapon;
+    }
+    private void OnDisable()
+    {
+        GameManager.Instance.ChangeGun -= SwitchWeapon;
     }
 
-    private void Update()
-    {
-        if (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame)
-        {
-            SwitchWeapon();
-        }
-    }
 
     public void SwitchWeapon()
     {

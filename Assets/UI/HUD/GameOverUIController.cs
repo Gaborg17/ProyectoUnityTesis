@@ -34,15 +34,17 @@ public class GameOverUIController : MonoBehaviour
     private void Start()
     {
         ResetUIState();
+        GameManager.Instance.GameOver += ShowGameOver;
+
     }
 
     private void Update()
     {
         // Presionar K para probar el golpe y la secuencia de muerte
-        if (Keyboard.current != null && Keyboard.current.kKey.wasPressedThisFrame)
-        {
-            ShowGameOver();
-        }
+        //if (Keyboard.current != null && Keyboard.current.kKey.wasPressedThisFrame)
+        //{
+        //    ShowGameOver();
+        //}
     }
 
     public void ShowGameOver()
@@ -259,5 +261,12 @@ public class GameOverUIController : MonoBehaviour
         if (brushImage != null) brushImage.DOKill();
         if (gameOverText != null) gameOverText.DOKill();
         if (fullBlackScreen != null) fullBlackScreen.DOKill();
+        GameManager.Instance.GameOver -= ShowGameOver;
+
+    }
+    private void OnDisable()
+    {
+        GameManager.Instance.GameOver -= ShowGameOver;
+
     }
 }

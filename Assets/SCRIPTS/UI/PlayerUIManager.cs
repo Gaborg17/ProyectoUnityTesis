@@ -9,36 +9,28 @@ public class PlayerUIManager : MonoBehaviour
     [Header("PlayerHealth")]
     [SerializeField] private Slider healthBar;
 
-    [Header("Resources")]
-    [SerializeField] private TextMeshProUGUI woodCounter;
-    [SerializeField] private TextMeshProUGUI goldCounter;
-    [SerializeField] private TextMeshProUGUI foodCounter;
 
     [Header("Allies")]
-    [SerializeField] private Image ally1;
-    [SerializeField] private Image ally2;
-    [SerializeField] private Image ally3;
-    [SerializeField] private Image ally4;
+    [SerializeField] private Image[] ally;
+    [SerializeField] private Sprite locked;
+    [SerializeField] private Sprite Death;
+    [SerializeField] private Sprite empty;
 
-
-    [Header("Bounty")]
-    [SerializeField] private TextMeshProUGUI bountyCount;
 
     [Header("GameOver")]
     [SerializeField] private GameObject GameOverPanel;
     [SerializeField] private GameObject GameCompletedPanel;
 
+    
     private void Start()
     {
         GameManager.Instance.UpdatePlayerHealth += HealthUpdate;
-        GameManager.Instance.UpdateResources += ResourceUpdate;
         GameManager.Instance.Allies += AlliesUpdate;
-        GameManager.Instance.bountyManager.bountyChanged += BountyUpdate;
         GameManager.Instance.GameOver += GameOver;
         GameManager.Instance.OnEndgame += OnGameCompleted;
+        GameManager.Instance.TripulationLimit += AlliesUpdate;
 
-        GameManager.Instance.UpdateResourcesUI();
-        GameManager.Instance.bountyManager.UpdateBounty();
+
 
     }
     private void OnEnable()
@@ -46,46 +38,37 @@ public class PlayerUIManager : MonoBehaviour
         if(GameManager.Instance != null)
         {
             GameManager.Instance.UpdatePlayerHealth += HealthUpdate;
-            GameManager.Instance.UpdateResources += ResourceUpdate;
             GameManager.Instance.Allies += AlliesUpdate;
-            GameManager.Instance.bountyManager.bountyChanged += BountyUpdate;
             GameManager.Instance.GameOver += GameOver;
             GameManager.Instance.OnEndgame += OnGameCompleted;
+            GameManager.Instance.TripulationLimit += AlliesUpdate;
 
 
-            GameManager.Instance.UpdateResourcesUI();
-            GameManager.Instance.bountyManager.UpdateBounty();
 
         }
     }
     private void OnDisable()
     {
         GameManager.Instance.UpdatePlayerHealth -= HealthUpdate;
-        GameManager.Instance.UpdateResources -= ResourceUpdate;
         GameManager.Instance.Allies -= AlliesUpdate;
-        GameManager.Instance.bountyManager.bountyChanged -= BountyUpdate;
         GameManager.Instance.GameOver -= GameOver;
         GameManager.Instance.OnEndgame -= OnGameCompleted;
+        GameManager.Instance.TripulationLimit -= AlliesUpdate;
 
     }
 
     private void OnDestroy()
     {
         GameManager.Instance.UpdatePlayerHealth -= HealthUpdate;
-        GameManager.Instance.UpdateResources -= ResourceUpdate;
         GameManager.Instance.Allies -= AlliesUpdate;
-        GameManager.Instance.bountyManager.bountyChanged -= BountyUpdate;
         GameManager.Instance.GameOver -= GameOver;
         GameManager.Instance.OnEndgame -= OnGameCompleted;
+        GameManager.Instance.TripulationLimit -= AlliesUpdate;
+
 
     }
 
-    private void ResourceUpdate()
-    {
-        woodCounter.text = GameManager.Instance.madera.ToString();
-        goldCounter.text = GameManager.Instance.oro.ToString();
-        foodCounter.text = GameManager.Instance.comida.ToString();
-    }
+
 
 
     private void HealthUpdate(int newHealth)
@@ -93,15 +76,24 @@ public class PlayerUIManager : MonoBehaviour
         healthBar.value = newHealth;
     }
 
-    private void BountyUpdate()
-    {
-        bountyCount.text = GameManager.Instance.bountyManager.TotalBounty.ToString();
-        
-    }
 
     private void AlliesUpdate()
     {
-
+        for(int i = 0; i < 4; i++)
+        {
+            if (GameManager.Instance.allies[i] != null)
+            {
+                ally[i].sprite = GameManager.Instance.allies[i].ally_Icon;
+            }
+            else if(GameManager.Instance.maxAllies > i)
+            {
+                ally[i].sprite = empty;
+            }
+            else
+            {
+                ally[i].sprite = locked;
+            }
+        }
     }
 
     public void GameOver()

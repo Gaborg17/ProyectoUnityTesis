@@ -2,7 +2,10 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using TMPro;
-
+public enum itemType
+{
+    Gold, Food, Wood
+}
 public class ResourceCounterRoll : MonoBehaviour
 {
     [Header("Texto TMP del recurso")]
@@ -20,9 +23,10 @@ public class ResourceCounterRoll : MonoBehaviour
     public bool probarConTecla = false;
     public Key teclaPrueba = Key.F1;
     public int cantidadPrueba = 25;
-
     private int valorActual = 0;
     private Coroutine rutinaConteo;
+
+    [SerializeField] private itemType itemType;
 
     void Start()
     {
@@ -33,21 +37,51 @@ public class ResourceCounterRoll : MonoBehaviour
         {
             valorActual = inicial;
         }
+        switch (itemType)
+        {
+            case itemType.Gold:
+                valorActual = GameManager.Instance.oro;
+                ActualizarTexto(GameManager.Instance.oro);
+                GameManager.Instance.UpdateResources_Gold += AgregarRecurso;
+                break;
+            case itemType.Food:
+                valorActual = GameManager.Instance.comida;
+                ActualizarTexto(GameManager.Instance.comida);
+                GameManager.Instance.UpdateResources_Food += AgregarRecurso;
 
-        ActualizarTexto(valorActual);
+                break; 
+            case itemType.Wood:
+                valorActual = GameManager.Instance.madera;
+                ActualizarTexto(GameManager.Instance.madera);
+                GameManager.Instance.UpdateResources_Wood += AgregarRecurso;
+
+                break;
+        }
+        
     }
 
     void Update()
     {
         if (probarConTecla && Keyboard.current != null && Keyboard.current[teclaPrueba].wasPressedThisFrame)
         {
-            AgregarRecurso(cantidadPrueba);
+            AgregarRecurso();
         }
     }
 
-    public void AgregarRecurso(int cantidad)
+    public void AgregarRecurso()
     {
-        SetValor(valorActual + cantidad);
+        switch (itemType)
+        {
+            case itemType.Gold:
+                SetValor(GameManager.Instance.oro);
+                break;
+            case itemType.Food:
+                SetValor(GameManager.Instance.comida);
+                break;
+            case itemType.Wood:
+                SetValor(GameManager.Instance.madera);
+                break;
+        }
     }
 
     public void SetValor(int nuevoValor)
@@ -90,5 +124,26 @@ public class ResourceCounterRoll : MonoBehaviour
             textoNumero.text = numero.ToString("D" + digitosMinimos);
         else
             textoNumero.text = numero.ToString();
+    }
+
+    private void OnDisable()
+    {
+        switch (itemType)
+        {
+            case itemType.Gold:
+                ActualizarTexto(GameManager.Instance.oro);
+                GameManager.Instance.UpdateResources_Gold -= AgregarRecurso;
+                break;
+            case itemType.Food:
+                ActualizarTexto(GameManager.Instance.comida);
+                GameManager.Instance.UpdateResources_Food -= AgregarRecurso;
+
+                break;
+            case itemType.Wood:
+                ActualizarTexto(GameManager.Instance.madera);
+                GameManager.Instance.UpdateResources_Wood -= AgregarRecurso;
+
+                break;
+        }
     }
 }

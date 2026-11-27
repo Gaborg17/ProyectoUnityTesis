@@ -9,13 +9,18 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance;
 
     public event Action UpdateResources;
+    public event Action UpdateResources_Wood;
+    public event Action UpdateResources_Gold;
+    public event Action UpdateResources_Food;
     public event Action<int> UpdatePlayerHealth;
     public event Action Allies;
     public event Action ActiveAllies;
     public event Action Tripulation;
+    public event Action TripulationLimit;
     public event Action GameOver;
     public event Action OnEndgame;
     public event Action OnPause;
+    public event Action ChangeGun;
 
     public Vector3 boatPosition = new Vector3(-1.4f, 0f, 0f);
     public Vector3 CamPosition = new Vector3(35f, 42.5f, 0f);
@@ -207,6 +212,7 @@ public class GameManager : MonoBehaviour
     public void UpdateTripulationLimit()
     {
         maxAllies = baseAllies + actualBoat.maxAllies;
+        TripulationLimit?.Invoke();
         if (maxAllies < 8)
         {
             for (int i = maxAllies; i < 8 && i < allies.Count; i++)
@@ -259,6 +265,9 @@ public class GameManager : MonoBehaviour
     public void UpdateResourcesUI()
     {
         UpdateResources?.Invoke();
+        UpdateResources_Food?.Invoke();
+        UpdateResources_Wood?.Invoke();
+        UpdateResources_Gold?.Invoke();
     }
     public void UpdateAlliesUI()
     {
@@ -274,6 +283,7 @@ public class GameManager : MonoBehaviour
     public void UpdateActiveAllies()
     {
         ActiveAllies?.Invoke();
+        UpdateAlliesUI();
     }
 
 
@@ -292,7 +302,10 @@ public class GameManager : MonoBehaviour
             OnEndgame?.Invoke();
         }
     }
-
+    public void OnWeaponChange()
+    {
+        ChangeGun?.Invoke();
+    }
     public void ToggleCursor()
     {
         if (SceneManager.GetActiveScene().name == "MapaIslas") return;

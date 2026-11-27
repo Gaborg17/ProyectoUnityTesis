@@ -21,4 +21,5 @@ MonoBehaviour:
   damage: 0
   maxInTeam: 1
   AllyPrefab: {fileID: 690340471950296992, guid: 22676cb76918e4d40b14b6ddceddc25d, type: 3}
+  ally_Icon: {fileID: 21300000, guid: bd988e157e38c9c44af5f1d904d7e0a3, type: 3}
   foodCostModifier: 0.5

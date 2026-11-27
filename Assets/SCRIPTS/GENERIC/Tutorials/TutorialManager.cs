@@ -9,9 +9,8 @@ public class TutorialManager : MonoBehaviour
 
     public event Action OnChangedMission;
 
-    [SerializeField] private TextMeshProUGUI missionName;
-    [SerializeField] private TextMeshProUGUI description;
     [SerializeField] private GameObject tutorialPanel;
+    [SerializeField] private MarqueeMissionController tutorialController;
 
     private List<MissionData> activeMissions = new List<MissionData>();
     private int actualindex;
@@ -76,16 +75,16 @@ public class TutorialManager : MonoBehaviour
         if(actualMission != null)
         {
             //missionName.text = actualMission.name;
-            description.text = actualMission.Description;
+            tutorialController.SetMissionText(actualMission.Description);
 
-            if(actualMission.missionType == MissionData.MissionType.DefeatNpc || actualMission.missionType == MissionData.MissionType.DefeatEnemy)
+            if (actualMission.missionType == MissionData.MissionType.DefeatNpc || actualMission.missionType == MissionData.MissionType.DefeatEnemy)
             {
-                description.text = string.Format(actualMission.Description, actualKills);
+                tutorialController.SetMissionText(string.Format(actualMission.Description, actualKills));
             }
 
             if (string.IsNullOrEmpty(actualMission.keyNeeded)) return;
             System.Reflection.FieldInfo field = typeof(InputManager)?.GetField(actualMission.keyNeeded);
-            description.text = string.Format(actualMission.Description, field.GetValue(InputManager.Instance));
+            tutorialController.SetMissionText(string.Format(actualMission.Description, field.GetValue(InputManager.Instance)));
         }
     }
 

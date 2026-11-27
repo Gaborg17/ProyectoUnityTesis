@@ -32,6 +32,7 @@ public class PlayerRangedState : PlayerBaseState
     {
         Ctx.PAnimator.SetBool(Ctx.IsWalkingHash, false);
         Ctx.PAnimator.SetBool(Ctx.IsRunningHash, false);
+        Ctx.PAnimator.SetBool("Aiming", true);
         Ctx.isWalking = false;
         Ctx.isAiming = true;
         Ctx.crosshair.SetActive(true);
@@ -45,6 +46,8 @@ public class PlayerRangedState : PlayerBaseState
         Ctx.crosshair.SetActive(false);
         Ctx.canShoot = true;
         Ctx.shootParticles.SetActive(false);
+        Ctx.PAnimator.SetBool("Aiming", false);
+
     }
 
     public override void InitializeSubState()
@@ -64,6 +67,7 @@ public class PlayerRangedState : PlayerBaseState
 
     public void Shoot()
     {
+        Ctx.PAnimator.SetTrigger("Shoot");
         Ctx.canShoot = false;
         Ctx.shootParticles.SetActive(true);
         Ray ray = shootRay();

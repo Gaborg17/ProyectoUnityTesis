@@ -73,7 +73,7 @@ public class PlayerStateMachine : MonoBehaviour
     public LayerMask damageMasks;
 
     public GameObject shootParticles;
-    
+
     private void Awake()
     {
         inputManager = InputManager.Instance;
@@ -313,7 +313,7 @@ public class PlayerStateMachine : MonoBehaviour
 
         while (tiempoPasado < duration)
         {
-            transform.position = Vector3.MoveTowards(transform.position,puntoFinal,0.07f);
+            transform.position = Vector3.MoveTowards(transform.position, puntoFinal, 0.07f);
 
             tiempoPasado += Time.deltaTime;
             yield return null;
@@ -330,24 +330,35 @@ public class PlayerStateMachine : MonoBehaviour
     {
         StartCoroutine(Launch(target, duration));
     }
-
+    bool change = false;
+    Coroutine changer;
     public void ChangeAttackType()
     {
-        Debug.Log(InputManager.MouseWheel());
-
         if (isAiming == true) return;
-
-        if(InputManager.MouseWheel().y > 0)
+        if(change == false)
         {
-            attackMode = AttackType.gun;
-            cameraController.canAim = true;
+            Weaponer();
+            GameManager.Instance.OnWeaponChange();
+            change = true;
+            if(changer == null)
+            {
+                changer = StartCoroutine(Changer());
+            }
         }
-        else if(InputManager.MouseWheel().y < 0)
-        {
-            attackMode = AttackType.sword;
-            cameraController.canAim = false;
+        
+    }
 
-        }
+    private void Weaponer()
+    {
+        attackMode = attackMode == AttackType.gun ? AttackType.sword : AttackType.gun;
 
+        cameraController.canAim = attackMode == AttackType.gun;
+    }
+
+    private IEnumerator Changer()
+    {
+        yield return new WaitForSeconds(0.5f);
+        change = false;
+        changer = null;
     }
 }

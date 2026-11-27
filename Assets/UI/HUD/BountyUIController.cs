@@ -29,6 +29,9 @@ public class BountyUIController : MonoBehaviour
 
     private void Start()
     {
+        GameManager.Instance.bountyManager.bountyChanged += AddBounty;
+
+
         if (posterTransform != null)
         {
             // Guardar posición y escala base exactas del Inspector
@@ -36,27 +39,31 @@ public class BountyUIController : MonoBehaviour
             originalScale = posterTransform.localScale;
         }
 
-        currentBounty = initialBounty;
-        UpdateTextDirect(currentBounty);
+        currentBounty = GameManager.Instance.bountyManager.TotalBounty;
+        UpdateTextDirect(GameManager.Instance.bountyManager.TotalBounty);
     }
-
+    private void OnDisable()
+    {
+        GameManager.Instance.bountyManager.bountyChanged -= AddBounty;
+    }
+    
     private void Update()
     {
         // Tecla B para probar subir el Bounty
-        if (Keyboard.current != null && Keyboard.current.bKey.wasPressedThisFrame)
-        {
-            AddBounty(testAddAmount);
-        }
+        //if (Keyboard.current != null && Keyboard.current.bKey.wasPressedThisFrame)
+        //{
+        //    AddBounty(testAddAmount);
+        //}
     }
 
     /// <summary>
     /// Llama a este método desde la lógica del juego cuando el jugador robe algo.
     /// </summary>
-    public void AddBounty(int amountToAdd)
+    public void AddBounty()
     {
-        int targetBounty = currentBounty + amountToAdd;
-        AnimateBountyIncrease(currentBounty, targetBounty);
-        currentBounty = targetBounty;
+        //int targetBounty = currentBounty + amountToAdd;
+        AnimateBountyIncrease(currentBounty, GameManager.Instance.bountyManager.TotalBounty);
+        currentBounty = GameManager.Instance.bountyManager.TotalBounty;
     }
 
     private void AnimateBountyIncrease(int startValue, int endValue)
@@ -109,5 +116,7 @@ public class BountyUIController : MonoBehaviour
         if (countTween != null) countTween.Kill();
         if (colorTween != null) colorTween.Kill();
         if (posterTransform != null) posterTransform.DOKill();
+        GameManager.Instance.bountyManager.bountyChanged -= AddBounty;
+
     }
 }
