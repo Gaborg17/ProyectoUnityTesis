@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 using TMPro;
 using DG.Tweening;
-using UnityEngine.InputSystem;
+
 
 public class BountyUIController : MonoBehaviour
 {
@@ -42,11 +42,27 @@ public class BountyUIController : MonoBehaviour
         currentBounty = GameManager.Instance.bountyManager.TotalBounty;
         UpdateTextDirect(GameManager.Instance.bountyManager.TotalBounty);
     }
+    private void OnEnable()
+    {
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.bountyManager.bountyChanged += AddBounty;
+
+
+            if (posterTransform != null)
+            {
+                // Guardar posición y escala base exactas del Inspector
+                originalAnchoredPos = posterTransform.anchoredPosition;
+                originalScale = posterTransform.localScale;
+            }
+            AnimateBountyIncrease(currentBounty, GameManager.Instance.bountyManager.TotalBounty);
+        }
+    }
     private void OnDisable()
     {
         GameManager.Instance.bountyManager.bountyChanged -= AddBounty;
     }
-    
+
     private void Update()
     {
         // Tecla B para probar subir el Bounty
