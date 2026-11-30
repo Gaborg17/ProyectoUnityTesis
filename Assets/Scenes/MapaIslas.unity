@@ -312,6 +312,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 31cd7f3024602f845970054c5fea4623, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SettingsManager
+  showFps: 0
+  windowed: 0
+  vsync: 0
+  resolutionIndex: 0
+  fpsIndex: 0
+  targetFPS: 0
 --- !u!1 &43223992
 GameObject:
   m_ObjectHideFlags: 0
@@ -381,7 +387,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   nombreDeIsla: IslaFinal
-  IslaSeleccionada: {fileID: 0}
+  IslaSeleccionada: {fileID: 11400000, guid: bc1b71a19062b66469cd3ff0deda6a21, type: 2}
   islasAccesibles:
   - {fileID: 425600268}
   islaDisponibleMaterial: {fileID: 2100000, guid: dec1aeb8f26af2442b9f39f88cb2a2a4, type: 2}
@@ -1914,7 +1920,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   nombreDeIsla: IslaPiratas
-  IslaSeleccionada: {fileID: 0}
+  IslaSeleccionada: {fileID: 11400000, guid: dd3bc60a70db372438f9cb0fa42a2be5, type: 2}
   islasAccesibles:
   - {fileID: 472241141}
   - {fileID: 43223993}
@@ -2913,9 +2919,12 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e08615649696321419c6aa1493af0841, type: 2}
   islasTesoro:
   - {fileID: 11400000, guid: a43dd507c480da94bab50453ca0cfe1e, type: 2}
+  - {fileID: 11400000, guid: fac897ba1d9b6334b8466349b59fa6a5, type: 2}
+  - {fileID: 11400000, guid: 1f21eb51f087da245a6b834b09ef8745, type: 2}
   islasPueblo:
   - {fileID: 11400000, guid: 88d562c8243e64b4eb023e6a0fc2fcf7, type: 2}
   - {fileID: 11400000, guid: 03aa52def8f0518478ef96f8704f1f78, type: 2}
+  - {fileID: 11400000, guid: 97fa748a6fa965548a8a3d90c3329dac, type: 2}
   actualBoat: {fileID: 11400000, guid: 406d4034f44faee43bdd4385ed3eef41, type: 2}
   shipHealth: 0
   maxshipHealth: 0

@@ -455,9 +455,12 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e08615649696321419c6aa1493af0841, type: 2}
   islasTesoro:
   - {fileID: 11400000, guid: a43dd507c480da94bab50453ca0cfe1e, type: 2}
+  - {fileID: 11400000, guid: fac897ba1d9b6334b8466349b59fa6a5, type: 2}
+  - {fileID: 11400000, guid: 1f21eb51f087da245a6b834b09ef8745, type: 2}
   islasPueblo:
   - {fileID: 11400000, guid: 88d562c8243e64b4eb023e6a0fc2fcf7, type: 2}
   - {fileID: 11400000, guid: 03aa52def8f0518478ef96f8704f1f78, type: 2}
+  - {fileID: 11400000, guid: 97fa748a6fa965548a8a3d90c3329dac, type: 2}
   actualBoat: {fileID: 11400000, guid: 406d4034f44faee43bdd4385ed3eef41, type: 2}
   shipHealth: 0
   maxshipHealth: 0
@@ -1344,6 +1347,14 @@ MonoBehaviour:
   normalFov: 60
   aimFov: 25
   fovLerp: 12
+  collisionLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  collisionRadius: 0.3
+  safetyMargin: 0.15
+  minDistance: 0.5
+  collisionInSpeed: 25
+  collisionOutSpeed: 8
   canAim: 0
 --- !u!114 &996884197
 MonoBehaviour:

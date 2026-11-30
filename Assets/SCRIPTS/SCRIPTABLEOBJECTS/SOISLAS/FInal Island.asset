@@ -10,8 +10,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c7825c7bc73c5cd46b435782f29c8c99, type: 3}
-  m_Name: IslaTutorial
+  m_Name: FInal Island
   m_EditorClassIdentifier: Assembly-CSharp::IslasSO
   tipoDeIsla: 2
-  isla: 0
-  posicionDeSpawn: {x: 374, y: -0.7, z: -90}
+  isla: 1
+  posicionDeSpawn: {x: 1102, y: 8.5, z: 299}
