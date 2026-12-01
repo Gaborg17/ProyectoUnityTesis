@@ -29,7 +29,10 @@ public class AllyIdleState : AllyBaseState
 
     public override void EnterState()
     {
-        Ctx.AllyAnimator.SetBool("IsWalking", false);
+        if(Ctx.AllyAnimator != null)
+        {
+            Ctx.AllyAnimator.SetBool("IsWalking", false);
+        }
         Ctx.isWalking = false;
     }
 
