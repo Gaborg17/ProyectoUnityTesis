@@ -47,6 +47,7 @@ public class VideoSettings : MonoBehaviour
         fpsLimiterDropDown.value = settingsManager.fpsIndex;
         fpsLimiterDropDown.RefreshShownValue();
         ApplyVSync();
+        ChangeResolution(SettingsManager.Instance.resolutionIndex);
     }
 
 

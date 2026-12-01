@@ -7759,7 +7759,7 @@ MonoBehaviour:
   - {fileID: 1460107549}
   islaDisponibleMaterial: {fileID: 2100000, guid: dec1aeb8f26af2442b9f39f88cb2a2a4, type: 2}
   islaBloqueadaMaterial: {fileID: 2100000, guid: 1c5d5fb96913b0c4daf63162675f07e2, type: 2}
-  newCamPosition: {x: 185, y: 42.5, z: 0}
+  newCamPosition: {x: 140, y: 42.5, z: 0}
 --- !u!23 &1772614745
 MeshRenderer:
   m_ObjectHideFlags: 0
