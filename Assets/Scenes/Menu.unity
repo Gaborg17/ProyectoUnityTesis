@@ -4753,8 +4753,8 @@ MonoBehaviour:
   windowed: 0
   vsync: 0
   resolutionIndex: 0
-  fpsIndex: 3
-  targetFPS: -1
+  fpsIndex: 1
+  targetFPS: 1
 --- !u!1 &878907922
 GameObject:
   m_ObjectHideFlags: 0

@@ -705,7 +705,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 86b79572741ee6e4a8765dedf5962335, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShipBattleManager
-  enemiesToDefeat: 1
+  enemiesToDefeat: 4
   defeatedEnemies: 0
 --- !u!1 &351249026
 GameObject:
