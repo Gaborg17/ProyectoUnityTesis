@@ -25,7 +25,7 @@ public class NpcWalkingState : NpcBaseState
     {
 
         AgentModifiers();
-        //Ctx.NpcAnimator.SetBool("IsWalking", true);
+        Ctx.NpcAnimator.SetBool("Walking", true);
         Ctx.isWalking = true;
         Ctx.Escaping = false;
     }
@@ -33,6 +33,7 @@ public class NpcWalkingState : NpcBaseState
     public override void ExitState()
     {
         Ctx.Agent.isStopped = true;
+        Ctx.NpcAnimator.SetBool("Walking", false);
     }
 
     public override void InitializeSubState()

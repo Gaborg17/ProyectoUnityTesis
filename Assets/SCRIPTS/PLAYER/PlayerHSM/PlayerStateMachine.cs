@@ -73,6 +73,8 @@ public class PlayerStateMachine : MonoBehaviour
     public LayerMask damageMasks;
 
     public GameObject shootParticles;
+    public GameObject gunGO;
+    public GameObject swordGO;
 
     private void Awake()
     {
@@ -351,6 +353,16 @@ public class PlayerStateMachine : MonoBehaviour
     private void Weaponer()
     {
         attackMode = attackMode == AttackType.gun ? AttackType.sword : AttackType.gun;
+        if(attackMode == AttackType.gun)
+        {
+            if(gunGO != null) gunGO.SetActive(true);
+            if(swordGO != null) swordGO.SetActive(false);
+        }
+        if (attackMode == AttackType.sword)
+        {
+            if (gunGO != null) gunGO.SetActive(false);
+            if (swordGO != null) swordGO.SetActive(true);
+        }
 
         cameraController.canAim = attackMode == AttackType.gun;
     }

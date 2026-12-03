@@ -31,7 +31,7 @@ public class PlayerUIManager : MonoBehaviour
         GameManager.Instance.TripulationLimit += AlliesUpdate;
 
 
-
+        AlliesUpdate();
     }
     private void OnEnable()
     {

@@ -22,14 +22,14 @@ public class NpcEscapingState : NpcBaseState
         Ctx.isWalking = false;
         Escape();
         AgentModifiers();
-        //Ctx.NpcAnimator.SetBool("IsWalking", true);
+        Ctx.NpcAnimator.SetBool("Scared", true);
     }
 
     public override void ExitState()
     {
         Ctx.Agent.speed = 1f;
         Ctx.Agent.isStopped = true;
-
+        Ctx.NpcAnimator.SetBool("Scared", false);
         Ctx.Escaping = false;
     }
 

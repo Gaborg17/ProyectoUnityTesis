@@ -19,11 +19,12 @@ public class PlayerGroundedState : PlayerBaseState
     public override void EnterState()
     {
         InitializeSubState();
+        Ctx.PAnimator.SetBool("Grounded", true);
     }
 
     public override void ExitState()
     {
-        
+        Ctx.PAnimator.SetBool("Grounded", false);
     }
 
     public override void InitializeSubState()

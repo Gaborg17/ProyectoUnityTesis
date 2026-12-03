@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -22,12 +23,16 @@ public class NpcHealthHandler : MonoBehaviour, IDamageable
     {
         health -= damage;
         particlePrefabInstance = Instantiate(particlePrefab, transform.position, transform.rotation);
+        stateMachine.NpcAnimator.SetTrigger("Pain");
         if (!stateMachine.Escaping)
         {
             stateMachine.Escape();
         }
         if (health <= 0)
         {
+            stateMachine.NpcAnimator.SetBool("Death", true);
+            stateMachine.NpcAnimator.SetBool("Walking", false);
+            stateMachine.NpcAnimator.SetBool("Scared", false);
             OnDeath();
         }
     }
@@ -35,7 +40,7 @@ public class NpcHealthHandler : MonoBehaviour, IDamageable
 
     public void OnDeath()
     {
-        gameObject.SetActive(false);
+        StartCoroutine(DeathDelay());
         GetComponent<DropOnDeath>().DropLoot(dropAmount);
         Destroy(particlePrefabInstance, 1f);
         if(TutorialManager.Instance != null )
@@ -45,5 +50,11 @@ public class NpcHealthHandler : MonoBehaviour, IDamageable
             TutorialManager.Instance.DefeatMissionValidate();
 
         }
+    }
+
+    public IEnumerator DeathDelay()
+    {
+        yield return new WaitForSeconds(2f);
+        gameObject.SetActive(false);
     }
 }
