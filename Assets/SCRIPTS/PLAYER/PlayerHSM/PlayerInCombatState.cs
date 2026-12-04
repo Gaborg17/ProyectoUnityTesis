@@ -42,10 +42,16 @@ public class PlayerInCombatState : PlayerBaseState
     private void ChecarAnim()
     {
         AnimatorStateInfo stateInfo = Ctx.PAnimator.GetCurrentAnimatorStateInfo(0);
-        if (!stateInfo.IsName("Armature|Punch_Cross")) return;
+        if (!stateInfo.IsName("Espadazo")) return;
+        
+
         if (stateInfo.normalizedTime >= 0.95f && !stateInfo.loop)
         {
-
+            if (Ctx.InputManager.AttackIsPressed())
+            {
+                AttackType("MultipleAttacks", .2f, null, 0);
+                return;
+            }
             if (Ctx.InputManager.MoveDirection().magnitude < 0.1f)
             {
                 SwitchState(Factory.Idle());
@@ -85,22 +91,22 @@ public class PlayerInCombatState : PlayerBaseState
         attacks = new string[] { "AirKick", "AirKick2", "AirPunch", "AirKick3" };
         if (target == null || target.gameObject.activeSelf == false)
         {
-            AttackType("Hit", .2f, null, 0);
+            AttackType("NormalAttack", .2f, null, 0);
             return;
         }
 
-        if (distance < 5 && distance > 0.7f)
+        if (distance < 5 && distance > 0.9f)
         {
             Debug.Log("Distance");
             
             //animationCount = (int)Mathf.Repeat((float)animationCount + 1, (float)attacks.Length);
             //string attackString = isLastHit() ? attacks[Random.Range(0, attacks.Length)] : attacks[animationCount];
-            AttackType("Hit", .2f, target, .25f);
+            AttackType("FarAttack", .2f, target, .5f);
         }
         else
         {
             //lockedTarget = null;
-            AttackType("Hit", .2f, null, 0);
+            AttackType("NormalAttack", .2f, null, 0);
         }
     }
 
