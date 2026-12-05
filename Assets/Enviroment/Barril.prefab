@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 8599088601068443290}
   - component: {fileID: 6013471193832749308}
   - component: {fileID: 6966021503777071727}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Barril
   m_TagString: Untagged
   m_Icon: {fileID: 0}

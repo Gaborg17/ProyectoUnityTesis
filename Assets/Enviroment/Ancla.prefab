@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6240848905767734430}
   - component: {fileID: 1467238681952858445}
   - component: {fileID: 4542389804032441142}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Ancla
   m_TagString: Untagged
   m_Icon: {fileID: 0}

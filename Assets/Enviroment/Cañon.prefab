@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8249374823109860929}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: "Ca\xF1on"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -47,7 +47,7 @@ GameObject:
   - component: {fileID: 6356321230238057939}
   - component: {fileID: 7809099185623876277}
   - component: {fileID: 6285627576659360851}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Rueda (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -137,7 +137,7 @@ GameObject:
   - component: {fileID: 8091909463821452121}
   - component: {fileID: 6019829826774588860}
   - component: {fileID: 5767003558887095229}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Rueda (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -231,7 +231,7 @@ GameObject:
   - component: {fileID: 2666366895657535317}
   - component: {fileID: 6414232801003775759}
   - component: {fileID: 4173383875925742337}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Ca_on2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -405,7 +405,7 @@ GameObject:
   - component: {fileID: 5895878776608829986}
   - component: {fileID: 1452742338381235295}
   - component: {fileID: 8540859261757788015}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Rueda (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -495,7 +495,7 @@ GameObject:
   - component: {fileID: 7859314640514023507}
   - component: {fileID: 3009029058013640353}
   - component: {fileID: 4278649741262061922}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Rueda (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
