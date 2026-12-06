@@ -76,6 +76,8 @@ public class PlayerStateMachine : MonoBehaviour
     public GameObject gunGO;
     public GameObject swordGO;
 
+    [SerializeField] private float coyoteTime = 0.15f;
+    private float coyoteTimeCounter;
     private void Awake()
     {
         inputManager = InputManager.Instance;
@@ -151,8 +153,12 @@ public class PlayerStateMachine : MonoBehaviour
 
     private void RequestJump()
     {
-        if (checker.IsGrounded())
+        if (coyoteTimeCounter > 0f)
+        {
             _jumpRequested = true;
+            coyoteTimeCounter = 0f;
+        }
+
     }
 
     private void HandleInteraction()
@@ -165,6 +171,7 @@ public class PlayerStateMachine : MonoBehaviour
         _currentState.UpdateStates();
 
         HandleRotation();
+        CoyoteTime();
         Movement();
     }
 
@@ -238,6 +245,18 @@ public class PlayerStateMachine : MonoBehaviour
     {
 
         return _actualSpeed * Time.deltaTime * 100f;
+    }
+
+    public void CoyoteTime()
+    {
+        if (checker.IsGrounded())
+        {
+            coyoteTimeCounter = coyoteTime;
+        }
+        else
+        {
+            coyoteTimeCounter -= Time.deltaTime;
+        }
     }
 
     private Quaternion targetRotation;

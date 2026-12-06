@@ -13,6 +13,7 @@ public class ResourceStoreManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI itemDescription;
     [SerializeField] private TextMeshProUGUI itemPrice;
     [SerializeField] private TextMeshProUGUI messageDisplayed;
+    [SerializeField] private TextMeshProUGUI GoldCount;
 
     private Coroutine messageToShow;
 
@@ -22,14 +23,21 @@ public class ResourceStoreManager : MonoBehaviour
     {
         gm = GameManager.Instance;
         ChangeResourceData();
+        GoldCount.text = $"Gold: {GameManager.Instance.oro}";
     }
 
+    private void OnEnable()
+    {
+        ChangeResourceData();
+        GoldCount.text = $"Gold: {GameManager.Instance.oro}";
+    }
     public void BuyResources()
     {
         if (gm.oro >= inStoreItems[itemInDisplay].price)
         {
            
             gm.oro -= inStoreItems[itemInDisplay].price;
+            GoldCount.text = $"Gold: {GameManager.Instance.oro}";
             inStoreItems[itemInDisplay].OnBuy();
             if (messageToShow == null)
             {

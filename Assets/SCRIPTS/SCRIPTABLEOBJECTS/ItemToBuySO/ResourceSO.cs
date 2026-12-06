@@ -21,6 +21,7 @@ public class ResourceSO : ItemToBuySO
                 GameManager.Instance.madera += amountToBuy;
                 break;
         }
+        GameManager.Instance.UpdateResourcesUI();
     }
 
     public override void OnRob()

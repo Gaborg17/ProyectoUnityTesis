@@ -8,6 +8,7 @@ TagManager:
   - NPC
   - Ally
   - Stores
+  - Boss
   layers:
   - Default
   - TransparentFX
@@ -20,8 +21,8 @@ TagManager:
   - Npc
   - Ally
   - Stores
-  - 
-  - 
+  - Explosive
+  - Boss
   - 
   - 
   - 

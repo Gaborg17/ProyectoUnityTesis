@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fbb78032a8b2264fbaf558ac853adb5, type: 3}
+  m_Name: WarriorLvl1
+  m_EditorClassIdentifier: Assembly-CSharp::WarriorSO
+  allyName: Warrior
+  allyLevel: 1
+  health: 0
+  maxHealth: 0
+  moveSpeed: 0
+  recruitmentPrice: 20
+  damage: 0
+  maxInTeam: 8
+  AllyPrefab: {fileID: 919132149155446097, guid: 7427e1d87e0f12b439138ba4b822cce0, type: 3}
+  ally_Icon: {fileID: 21300000, guid: 704724581828a6a468830d48d7ab8726, type: 3}
+  damageMultiplier: 0.5

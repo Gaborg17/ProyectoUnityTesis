@@ -153,7 +153,7 @@ MonoBehaviour:
   crosshair: {fileID: 0}
   damageMasks:
     serializedVersion: 2
-    m_Bits: 384
+    m_Bits: 2432
   shootParticles: {fileID: 4775870680703059392}
   gunGO: {fileID: 6373513132993666765}
   swordGO: {fileID: 6879328348154813019}

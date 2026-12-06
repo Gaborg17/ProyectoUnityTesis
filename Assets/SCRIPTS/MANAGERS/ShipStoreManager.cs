@@ -13,6 +13,7 @@ public class ShipStoreManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI shipBonus;
     [SerializeField] private TextMeshProUGUI shipPrice;
     [SerializeField] private TextMeshProUGUI noticeText;
+    [SerializeField] private TextMeshProUGUI GoldCount;
 
     [SerializeField] private Button buyButton;
     [SerializeField] private GameObject actualBoatGO;
@@ -22,13 +23,21 @@ public class ShipStoreManager : MonoBehaviour
     private Coroutine boatModelChange;
     private int shipInDisplay = 0;
 
-    private GameManager gm; 
+    private GameManager gm;
 
     private void Start()
     {
         gm = GameManager.Instance;
         ChangeShipData();
         CheckIfOwned();
+        GoldCount.text = $"Gold: {GameManager.Instance.oro}";
+    }
+
+    private void OnEnable()
+    {
+        ChangeShipData();
+        CheckIfOwned();
+        GoldCount.text = $"Gold: {GameManager.Instance.oro}";
     }
 
     public void BuyShip()
@@ -37,6 +46,7 @@ public class ShipStoreManager : MonoBehaviour
         {
             gm.actualBoat = ships[shipInDisplay];
             gm.oro -= ships[shipInDisplay].inStorePrice;
+            GoldCount.text = $"Gold: {GameManager.Instance.oro}";
             gm.UpdateTripulationLimit();
             gm.maxshipHealth = ships[shipInDisplay].boatHealth;
             gm.shipHealth = gm.maxshipHealth;
