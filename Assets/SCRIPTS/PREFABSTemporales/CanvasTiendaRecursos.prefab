@@ -404,6 +404,9 @@ MonoBehaviour:
   itemDescription: {fileID: 5503129305234983581}
   itemPrice: {fileID: 4766604486758454588}
   messageDisplayed: {fileID: 1185965232526119708}
+  GoldCount: {fileID: 0}
+  actualItemGO: {fileID: 0}
+  ItemDisplayPoint: {fileID: 0}
   cameraTab: {fileID: 0}
   playerCam: {fileID: 0}
   canvasTab: {fileID: 2625169062282180445}

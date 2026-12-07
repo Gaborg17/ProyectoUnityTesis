@@ -1564,7 +1564,10 @@ MonoBehaviour:
   shipBonus: {fileID: 5547755897702064379}
   shipPrice: {fileID: 5614047541435056890}
   noticeText: {fileID: 228223151589068495}
+  GoldCount: {fileID: 0}
   buyButton: {fileID: 4161921859813187266}
+  actualBoatGO: {fileID: 0}
+  boatDisplayPoint: {fileID: 0}
   cameraTab: {fileID: 0}
   playerCam: {fileID: 0}
   canvasTab: {fileID: 5974178695155936699}
