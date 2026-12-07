@@ -16,6 +16,9 @@ public class DragAndDrop : MonoBehaviour, IBeginDragHandler, IEndDragHandler, ID
     private bool isDragging = false;
     private Vector2 originalAnchoredPosition;
 
+    public Sprite lockedImg;
+    public Sprite emptyImg;
+
     [Header("Context Menu")]
     [SerializeField] private GameObject contextMenuPrefab;
     private GameObject currentMenuInstance;
@@ -127,16 +130,16 @@ public class DragAndDrop : MonoBehaviour, IBeginDragHandler, IEndDragHandler, ID
         Image img = GetComponent<Image>();
         if(isLocked == true)
         {
-            img.color = Color.darkSlateGray;
+            img.sprite = lockedImg;
         }
         else if (isLocked == false && personajeData == null)
         {
-            img.color = Color.black;
+            img.sprite = emptyImg;
         }
 
         else
         {
-            img.color= Color.cyan;
+            img.sprite = personajeData.ally_Icon;
         }
         
     }

@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -7,6 +8,7 @@ public class TripulationManager : MonoBehaviour
 
 
     public Transform gridParent;
+    public TextMeshProUGUI ShipName;
     private GameManager gm;
 
     private void OnEnable()
@@ -15,6 +17,7 @@ public class TripulationManager : MonoBehaviour
         GameManager.Instance.Tripulation += CargarPersonajes;
         CargarPersonajes();
         UpdateShipHealth();
+        ShipName.text = GameManager.Instance.actualBoat.boatName;
     }
     private void Start()
     {
@@ -23,6 +26,7 @@ public class TripulationManager : MonoBehaviour
         gm = GameManager.Instance;
         CargarPersonajes();
         UpdateShipHealth();
+        ShipName.text = GameManager.Instance.actualBoat.boatName;
     }
 
     private void OnDisable()

@@ -8045,7 +8045,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3cd014deefb4f8a4596288d34e132a08, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerFloat
-  hoverOffsetY: 0.5
+  hoverOffsetY: 2.5
   stiffness: 20
   damping: 6
   maxAccel: 60
@@ -18866,7 +18866,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3cd014deefb4f8a4596288d34e132a08, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerFloat
-  hoverOffsetY: 0.5
+  hoverOffsetY: 2.7
   stiffness: 20
   damping: 6
   maxAccel: 60
@@ -37684,7 +37684,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3cd014deefb4f8a4596288d34e132a08, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerFloat
-  hoverOffsetY: 0.5
+  hoverOffsetY: 2.5
   stiffness: 20
   damping: 6
   maxAccel: 60
@@ -38340,7 +38340,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3cd014deefb4f8a4596288d34e132a08, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerFloat
-  hoverOffsetY: 0.5
+  hoverOffsetY: 2.5
   stiffness: 20
   damping: 6
   maxAccel: 60
@@ -50575,7 +50575,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3cd014deefb4f8a4596288d34e132a08, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerFloat
-  hoverOffsetY: 0.5
+  hoverOffsetY: 2.5
   stiffness: 20
   damping: 6
   maxAccel: 60
@@ -51347,6 +51347,81 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &504621206
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 504621209}
+  - component: {fileID: 504621208}
+  - component: {fileID: 504621207}
+  m_Layer: 0
+  m_Name: WaterToFloatSnowIsland
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &504621207
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 504621206}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3cd014deefb4f8a4596288d34e132a08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerFloat
+  hoverOffsetY: 2.7
+  stiffness: 20
+  damping: 6
+  maxAccel: 60
+  maxError: 1.5
+  maxVelocity: 15
+  addBob: 1
+  bobAmplitude: 0.2
+  bobFrequency: 0.8
+--- !u!65 &504621208
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 504621206}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 400, y: 3, z: 400}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!4 &504621209
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 504621206}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1244.1, y: 13.7, z: -1906}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &505082601
 GameObject:
   m_ObjectHideFlags: 0
@@ -88935,7 +89010,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 169.32141, y: 3, z: 341.0175}
+  m_Size: {x: 200, y: 10, z: 500}
   m_Center: {x: -9.660706, y: 0, z: 6.8105927}
 --- !u!114 &862653541
 MonoBehaviour:
@@ -88949,7 +89024,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3cd014deefb4f8a4596288d34e132a08, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerFloat
-  hoverOffsetY: 0.5
+  hoverOffsetY: 9.8
   stiffness: 20
   damping: 6
   maxAccel: 60
@@ -88967,7 +89042,7 @@ Transform:
   m_GameObject: {fileID: 862653539}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1100, y: 4.4, z: 370}
+  m_LocalPosition: {x: 1100, y: 1.3, z: 370}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -101957,7 +102032,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3cd014deefb4f8a4596288d34e132a08, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerFloat
-  hoverOffsetY: 0.5
+  hoverOffsetY: 2.5
   stiffness: 20
   damping: 6
   maxAccel: 60
@@ -161613,6 +161688,81 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &1544148835
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1544148838}
+  - component: {fileID: 1544148837}
+  - component: {fileID: 1544148836}
+  m_Layer: 0
+  m_Name: WaterToFloatCursedIsland
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1544148836
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1544148835}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3cd014deefb4f8a4596288d34e132a08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerFloat
+  hoverOffsetY: 2.7
+  stiffness: 20
+  damping: 6
+  maxAccel: 60
+  maxError: 1.5
+  maxVelocity: 15
+  addBob: 1
+  bobAmplitude: 0.2
+  bobFrequency: 0.8
+--- !u!65 &1544148837
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1544148835}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 400, y: 3, z: 400}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!4 &1544148838
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1544148835}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1138, y: 3.1, z: -3000}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1546201019
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -163376,7 +163526,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3cd014deefb4f8a4596288d34e132a08, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerFloat
-  hoverOffsetY: 0.5
+  hoverOffsetY: 2.5
   stiffness: 20
   damping: 6
   maxAccel: 60
@@ -163428,7 +163578,7 @@ GameObject:
   - component: {fileID: 1568029067}
   - component: {fileID: 1568029066}
   m_Layer: 0
-  m_Name: WaterToFloat
+  m_Name: WaterToFloatMooshroom
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -163467,7 +163617,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3cd014deefb4f8a4596288d34e132a08, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerFloat
-  hoverOffsetY: 0.5
+  hoverOffsetY: 2.5
   stiffness: 20
   damping: 6
   maxAccel: 60
@@ -163485,7 +163635,7 @@ Transform:
   m_GameObject: {fileID: 1568029065}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 33.3, y: 5.4, z: -48.7}
+  m_LocalPosition: {x: 33.3, y: 6, z: -48.7}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -165881,7 +166031,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3cd014deefb4f8a4596288d34e132a08, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerFloat
-  hoverOffsetY: 0.5
+  hoverOffsetY: 2.7
   stiffness: 20
   damping: 6
   maxAccel: 60
@@ -168510,7 +168660,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3cd014deefb4f8a4596288d34e132a08, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerFloat
-  hoverOffsetY: 0.5
+  hoverOffsetY: 2.5
   stiffness: 20
   damping: 6
   maxAccel: 60
@@ -182022,7 +182172,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 180, y: 19.725346, z: 195.02972}
+  m_Size: {x: 180, y: 3, z: 195.02972}
   m_Center: {x: 0, y: -7.862673, z: -1.6499329}
 --- !u!114 &1757320611
 MonoBehaviour:
@@ -182036,7 +182186,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3cd014deefb4f8a4596288d34e132a08, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerFloat
-  hoverOffsetY: 0.5
+  hoverOffsetY: 2.8
   stiffness: 20
   damping: 6
   maxAccel: 60
@@ -182054,7 +182204,7 @@ Transform:
   m_GameObject: {fileID: 1757320609}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 32, y: 0.26, z: -681.4}
+  m_LocalPosition: {x: 32, y: 7.9, z: -681.4}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -190946,6 +191096,30 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 533945510323797808, guid: c1b18064afd97634aa72f3e58f2b445a, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+    - target: {fileID: 533945510323797808, guid: c1b18064afd97634aa72f3e58f2b445a, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+    - target: {fileID: 1243963343389919720, guid: c1b18064afd97634aa72f3e58f2b445a, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+    - target: {fileID: 1243963343389919720, guid: c1b18064afd97634aa72f3e58f2b445a, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+    - target: {fileID: 2185428442327898061, guid: c1b18064afd97634aa72f3e58f2b445a, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+    - target: {fileID: 2185428442327898061, guid: c1b18064afd97634aa72f3e58f2b445a, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
     - target: {fileID: 2283877856828169000, guid: c1b18064afd97634aa72f3e58f2b445a, type: 3}
       propertyPath: cameraTab
       value: 
@@ -190966,10 +191140,78 @@ PrefabInstance:
       propertyPath: allyDisplayPoint
       value: 
       objectReference: {fileID: 962648477}
+    - target: {fileID: 3224904742264944873, guid: c1b18064afd97634aa72f3e58f2b445a, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+    - target: {fileID: 3224904742264944873, guid: c1b18064afd97634aa72f3e58f2b445a, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+    - target: {fileID: 3226690100248897521, guid: c1b18064afd97634aa72f3e58f2b445a, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+    - target: {fileID: 3226690100248897521, guid: c1b18064afd97634aa72f3e58f2b445a, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+    - target: {fileID: 3898587211819299647, guid: c1b18064afd97634aa72f3e58f2b445a, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+    - target: {fileID: 3898587211819299647, guid: c1b18064afd97634aa72f3e58f2b445a, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+    - target: {fileID: 3908543883784613487, guid: c1b18064afd97634aa72f3e58f2b445a, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+    - target: {fileID: 3908543883784613487, guid: c1b18064afd97634aa72f3e58f2b445a, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+    - target: {fileID: 4025927643595160433, guid: c1b18064afd97634aa72f3e58f2b445a, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+    - target: {fileID: 4025927643595160433, guid: c1b18064afd97634aa72f3e58f2b445a, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+    - target: {fileID: 6122701766754552865, guid: c1b18064afd97634aa72f3e58f2b445a, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+    - target: {fileID: 6122701766754552865, guid: c1b18064afd97634aa72f3e58f2b445a, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
     - target: {fileID: 6998161341727117152, guid: c1b18064afd97634aa72f3e58f2b445a, type: 3}
       propertyPath: m_Name
       value: CanvasContratarAliadoN
       objectReference: {fileID: 0}
+    - target: {fileID: 6998161341727117152, guid: c1b18064afd97634aa72f3e58f2b445a, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7797855321220290156, guid: c1b18064afd97634aa72f3e58f2b445a, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+    - target: {fileID: 7797855321220290156, guid: c1b18064afd97634aa72f3e58f2b445a, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+    - target: {fileID: 7910595407844061214, guid: c1b18064afd97634aa72f3e58f2b445a, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+    - target: {fileID: 7910595407844061214, guid: c1b18064afd97634aa72f3e58f2b445a, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
     - target: {fileID: 8027923385584029357, guid: c1b18064afd97634aa72f3e58f2b445a, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -222404,11 +222646,13 @@ SceneRoots:
   - {fileID: 1499139591}
   - {fileID: 17065723}
   - {fileID: 1606530375}
+  - {fileID: 504621209}
   - {fileID: 628069565}
   - {fileID: 1597933590}
   - {fileID: 544018930}
   - {fileID: 1215205579}
   - {fileID: 1872279762}
+  - {fileID: 1544148838}
   - {fileID: 583733093}
   - {fileID: 256929384}
   - {fileID: 2124948948}
