@@ -98,16 +98,16 @@ public class PlayerUIManager : MonoBehaviour
 
     public void GameOver()
     {
-        GameOverPanel.SetActive(true);
+        //GameOverPanel.SetActive(true);
     }
 
     public void OnGameCompleted()
     {
-        SceneManager.LoadScene("Menu");
+        GameCompletedPanel.SetActive(true);
     }
 
     public void ExitToMenu()
     {
-        SceneManager.LoadScene("MapaIslas");
+        SceneManager.LoadScene("Menu");
     }
 }

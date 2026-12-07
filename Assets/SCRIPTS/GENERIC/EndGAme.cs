@@ -7,6 +7,7 @@ public class EndGAme : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             GameManager.Instance.FinishGame();
+            GameManager.Instance.ToggleCursor();
         }
     }
 }
