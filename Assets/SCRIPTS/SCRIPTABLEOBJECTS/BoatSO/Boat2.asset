@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 82b1d447552282144b9e8be40d81aabb, type: 3}
   m_Name: Boat2
   m_EditorClassIdentifier: Assembly-CSharp::BarcoSO
-  boatName: Pobre
+  boatName: Poor V1
   boatNumber: 2
   boatHealth: 2
   maxAllies: 2
@@ -20,4 +20,4 @@ MonoBehaviour:
   wasOwned: 0
   inStorePrice: 50
   repairCost: 100
-  boatGO: {fileID: 919132149155446097, guid: 17c650993cdf78c4ca2bccf209329934, type: 3}
+  boatGO: {fileID: 3132858964967760421, guid: e96b91c40fe5afe4f9bee74f52881a23, type: 3}

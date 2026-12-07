@@ -1998,7 +1998,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Reclutar
+  m_text: Recruit
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 1fd1e73484a9a10488bcf3c34e86c64f, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: 172e251a6c5da964d9565e478e6168a8, type: 2}
@@ -3052,7 +3052,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Reclutar
+  m_text: Recruit
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 1fd1e73484a9a10488bcf3c34e86c64f, type: 2}
   m_sharedMaterial: {fileID: -8425739871889483359, guid: 1fd1e73484a9a10488bcf3c34e86c64f, type: 2}

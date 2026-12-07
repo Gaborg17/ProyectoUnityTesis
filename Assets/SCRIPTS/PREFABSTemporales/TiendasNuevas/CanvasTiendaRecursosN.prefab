@@ -2317,7 +2317,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Tienda de Recursos
+  m_text: Resource Store
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 1fd1e73484a9a10488bcf3c34e86c64f, type: 2}
   m_sharedMaterial: {fileID: -8425739871889483359, guid: 1fd1e73484a9a10488bcf3c34e86c64f, type: 2}

@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.UI;
 
 public class SeleccionarIsla : MonoBehaviour, IClickable
 {
@@ -19,6 +20,8 @@ public class SeleccionarIsla : MonoBehaviour, IClickable
     public Material islaDisponibleMaterial;
     public Material islaBloqueadaMaterial;
 
+    public Image DisplayIsle;
+
 
 
     [SerializeField] private Vector3 newCamPosition;
@@ -28,7 +31,7 @@ public class SeleccionarIsla : MonoBehaviour, IClickable
         {
             IslaSeleccionada = islaACargar[nombreDeIsla];
         }
-
+        DisplayIsle = transform.GetChild(1).GetChild(0).GetComponent<Image>();
     }
 
 
@@ -53,6 +56,10 @@ public class SeleccionarIsla : MonoBehaviour, IClickable
         {
             colliderisla.enabled = false;
             StartCoroutine(ActivarIslasConRetraso());
+        }
+        if(IslaSeleccionada != null)
+        {
+            DisplayIsle.sprite = IslaSeleccionada.isleRepresentation; 
         }
     }
     public void CambiarValor(IslasSO isla)

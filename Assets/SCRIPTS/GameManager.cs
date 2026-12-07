@@ -299,12 +299,17 @@ public class GameManager : MonoBehaviour
     {
         if(mapFragments > 0)
         {
-            OnEndgame?.Invoke();
+            //OnEndgame?.Invoke();
         }
     }
     public void OnWeaponChange()
     {
         ChangeGun?.Invoke();
+    }
+
+    public void FinishGame()
+    {
+        OnEndgame?.Invoke();
     }
     public void ToggleCursor()
     {

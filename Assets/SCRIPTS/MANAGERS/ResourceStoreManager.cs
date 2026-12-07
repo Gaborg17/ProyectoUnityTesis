@@ -14,7 +14,12 @@ public class ResourceStoreManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI itemPrice;
     [SerializeField] private TextMeshProUGUI messageDisplayed;
     [SerializeField] private TextMeshProUGUI GoldCount;
+    [SerializeField] private GameObject actualItemGO;
 
+    [SerializeField] private Transform ItemDisplayPoint;
+
+    private Coroutine itemModelChange;
+    private int ItemInDisplay = 0;
     private Coroutine messageToShow;
 
     private GameManager gm;
@@ -72,6 +77,11 @@ public class ResourceStoreManager : MonoBehaviour
     {
         itemInDisplay--;
         if (itemInDisplay < 0) itemInDisplay = inStoreItems.Length - 1;
+        if (itemModelChange != null)
+        {
+            StopCoroutine(itemModelChange);
+            itemModelChange = null;
+        }
         ChangeResourceData();
 
     }
@@ -80,6 +90,11 @@ public class ResourceStoreManager : MonoBehaviour
     {
         itemInDisplay++;
         if (itemInDisplay > inStoreItems.Length - 1) itemInDisplay = 0;
+        if (itemModelChange != null)
+        {
+            StopCoroutine(itemModelChange);
+            itemModelChange = null;
+        }
         ChangeResourceData();
 
     }
@@ -92,7 +107,7 @@ public class ResourceStoreManager : MonoBehaviour
         itemName.text = itemData.name;
         itemDescription.text = itemData.Description;
         itemPrice.text = $"${itemData.price}";
-
+        itemModelChange = StartCoroutine(ModelChangeItem());
 
     }
 
@@ -118,5 +133,13 @@ public class ResourceStoreManager : MonoBehaviour
         yield return new WaitForSeconds(0.8f);
         messageDisplayed.gameObject.SetActive(false);
         messageToShow = null;
+    }
+    public IEnumerator ModelChangeItem()
+    {
+        yield return new WaitForSeconds(0.2f);
+        actualItemGO.SetActive(false);
+        Destroy(actualItemGO);
+        actualItemGO = Instantiate(inStoreItems[itemInDisplay].itemGO, ItemDisplayPoint);
+        itemModelChange = null;
     }
 }

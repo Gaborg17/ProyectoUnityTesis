@@ -24,6 +24,7 @@ public class NpcHealthHandler : MonoBehaviour, IDamageable
         health -= damage;
         particlePrefabInstance = Instantiate(particlePrefab, transform.position, transform.rotation);
         stateMachine.NpcAnimator.SetTrigger("Pain");
+        
         if (!stateMachine.Escaping)
         {
             stateMachine.Escape();
@@ -40,10 +41,12 @@ public class NpcHealthHandler : MonoBehaviour, IDamageable
 
     public void OnDeath()
     {
+        GetComponent<BoxCollider>().enabled = false;
         StartCoroutine(DeathDelay());
         GetComponent<DropOnDeath>().DropLoot(dropAmount);
         Destroy(particlePrefabInstance, 1f);
-        if(TutorialManager.Instance != null )
+        stateMachine.Agent.isStopped = true;
+        if (TutorialManager.Instance != null )
         {
             if (TutorialManager.Instance.actualMission == null) return;
             if (TutorialManager.Instance.actualMission.missionType != MissionData.MissionType.DefeatNpc) return;

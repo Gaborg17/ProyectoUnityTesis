@@ -15,3 +15,4 @@ MonoBehaviour:
   tipoDeIsla: 2
   isla: 0
   posicionDeSpawn: {x: 374, y: -0.7, z: -90}
+  isleRepresentation: {fileID: 21300000, guid: 94c709e6c17d5394792433760a397754, type: 3}

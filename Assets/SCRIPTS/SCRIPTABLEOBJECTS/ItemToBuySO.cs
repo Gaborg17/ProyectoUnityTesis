@@ -10,6 +10,7 @@ public abstract class ItemToBuySO : ScriptableObject
     public int price;
 
     public bool canBeRobbed;
+    public GameObject itemGO;
 
     public virtual void OnBuy()
     {

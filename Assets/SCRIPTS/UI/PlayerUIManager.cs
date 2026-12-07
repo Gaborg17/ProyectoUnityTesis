@@ -103,7 +103,7 @@ public class PlayerUIManager : MonoBehaviour
 
     public void OnGameCompleted()
     {
-        GameCompletedPanel.SetActive(true);
+        SceneManager.LoadScene("Menu");
     }
 
     public void ExitToMenu()

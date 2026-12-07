@@ -16,4 +16,5 @@ MonoBehaviour:
   amountToBuy: 50
   price: 10
   canBeRobbed: 1
+  itemGO: {fileID: 7877983082362789090, guid: 048f18846537df347a366f7d22217134, type: 3}
   type: 1
